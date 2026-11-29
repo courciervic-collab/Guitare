@@ -395,4 +395,9 @@
     for (let t = 0; t < 12; t++) keySel.append(new Option(M.keyName({ tonic: t, mode }), t + ':' + mode));
   }
   renderSaved();
+
+  // Installation sur l'écran d'accueil et usage hors connexion.
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
 })();
