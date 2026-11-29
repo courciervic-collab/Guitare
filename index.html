@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fredonne</title>
+  <meta name="description" content="Chantonne un air : Fredonne te donne les accords et la mélodie à la guitare.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Fredonne</h1>
+      <p>Chantonne, siffle ou chante un air. Tu récupères les accords pour t'accompagner et la mélodie en tablature.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="capture" aria-labelledby="t-capture">
+      <h2 id="t-capture" class="sr">Enregistrer</h2>
+      <button id="rec" class="rec" type="button" aria-pressed="false">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span id="rec-label">Enregistrer</span>
+      </button>
+      <div class="capture-side">
+        <div class="meter" aria-hidden="true"><div id="meter-fill"></div></div>
+        <p id="status" class="status" role="status">Appuie, chantonne 5 à 30 secondes à un tempo régulier, puis appuie de nouveau.</p>
+        <div class="row">
+          <button id="example" class="btn ghost" type="button">Essayer avec un exemple</button>
+          <label class="btn ghost" for="file">Importer un fichier audio</label>
+          <input id="file" type="file" accept="audio/*" class="sr">
+        </div>
+      </div>
+    </section>
+
+    <section id="result" hidden>
+      <div class="settings">
+        <div class="field wide">
+          <label for="name">Nom de la création</label>
+          <input id="name" type="text" maxlength="60" placeholder="Mon air">
+        </div>
+        <div class="field">
+          <span class="label" id="l-lc">Niveau des accords</span>
+          <div class="seg" role="radiogroup" aria-labelledby="l-lc" data-setting="levelChords">
+            <button type="button" role="radio" data-v="debutant">Débutant</button>
+            <button type="button" role="radio" data-v="intermediaire">Intermédiaire</button>
+            <button type="button" role="radio" data-v="avance">Avancé</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label" id="l-lm">Niveau de la mélodie</span>
+          <div class="seg" role="radiogroup" aria-labelledby="l-lm" data-setting="levelMelody">
+            <button type="button" role="radio" data-v="debutant">Débutant</button>
+            <button type="button" role="radio" data-v="intermediaire">Intermédiaire</button>
+            <button type="button" role="radio" data-v="avance">Avancé</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label" id="l-capo">Capodastre</span>
+          <div class="stepper" role="group" aria-labelledby="l-capo">
+            <button id="capo-minus" type="button" aria-label="Capo une case plus bas">−</button>
+            <output id="capo-val">Sans capo</output>
+            <button id="capo-plus" type="button" aria-label="Capo une case plus haut">+</button>
+          </div>
+          <button id="capo-auto" class="link" type="button">Capo conseillé</button>
+        </div>
+        <div class="field">
+          <label for="key">Tonalité</label>
+          <select id="key"></select>
+        </div>
+        <div class="field small">
+          <label for="bpm">Tempo (bpm)</label>
+          <input id="bpm" type="number" min="40" max="200" step="1" inputmode="numeric">
+        </div>
+        <div class="field small">
+          <label for="beats">Mesure</label>
+          <select id="beats"><option value="4">4/4</option><option value="3">3/4</option></select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="play" class="btn primary" type="button">▶ Écouter l'arrangement</button>
+        <button id="play-rec" class="btn" type="button">Réécouter ma voix</button>
+        <button id="save" class="btn" type="button">Enregistrer la création</button>
+        <p id="summary" class="summary"></p>
+      </div>
+
+      <h2>Accords</h2>
+      <p id="capo-note" class="hint"></p>
+      <div id="chords" class="chords"></div>
+
+      <h2>Grille et mélodie</h2>
+      <p class="hint">Les accords sont au-dessus de chaque mesure. Les chiffres sont les cases à jouer sur chaque corde (corde aiguë en haut)<span id="tab-capo"></span>.</p>
+      <div id="bars" class="bars"></div>
+    </section>
+
+    <section id="saved-section" hidden>
+      <h2>Mes créations</h2>
+      <ul id="saved" class="saved"></ul>
+    </section>
+  </main>
+
+  <script src="music.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
